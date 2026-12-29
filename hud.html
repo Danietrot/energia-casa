@@ -265,11 +265,24 @@ async function loadRecent(){
   }
 }
 
+/* ThingSpeak esamina al massimo 8000 campioni per richiesta, anche con timescale:
+   lo storico si legge quindi a blocchi di 20 giorni. */
+async function fetchHistory(from,minutes){
+  const spans=[],now=Date.now(),step=20*24*H;
+  for(let t=+from;t<now;t+=step)spans.push([new Date(t),new Date(Math.min(t+step,now))]);
+  const out=[];
+  for(let i=0;i<spans.length;i+=4){
+    const parts=await Promise.all(spans.slice(i,i+4).map(([a,b])=>fetchFeeds(`results=8000&timescale=${minutes}&start=${utc(a)}&end=${utc(b)}`)));
+    for(const f of parts.flat())if(Number.isFinite(wh(f))&&(!out.length||f.time>out.at(-1).time))out.push(f);
+  }
+  return out;
+}
+
 async function loadHourly(force){
   if(!force&&hourly.length&&Date.now()-hourlyAt<10*60000)return;
   const n=new Date(),from=new Date(n.getFullYear(),n.getMonth()-1,1);
   try{
-    const h=(await fetchFeeds(`results=8000&timescale=60&start=${utc(from)}`)).filter(f=>Number.isFinite(wh(f)));
+    const h=await fetchHistory(from,60);
     if(!h.length)throw new Error("nessun dato orario");
     hourly=h;partial=false;
   }catch(e){
@@ -281,7 +294,7 @@ async function loadHourly(force){
 async function loadYear(){
   if(yearly.length&&Date.now()-yearlyAt<6*H)return;
   try{
-    yearly=(await fetchFeeds(`results=8000&timescale=240&start=${utc(new Date(Date.now()-365*24*H))}`)).filter(f=>Number.isFinite(wh(f)));
+    yearly=await fetchHistory(new Date(Date.now()-365*24*H),240);
     yearlyAt=Date.now();
   }catch(e){console.error(e)}
 }
