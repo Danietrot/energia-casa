@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#09111d">
+<meta name="theme-color" content="#171a24">
 <title>Energia Casa</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg">
@@ -11,93 +11,50 @@
 <style>
 :root{
   --bg:#0d1016;--panel:#252935;--panel2:#1d212b;--border:#353b4b;
-  --text:#f5f7fb;--muted:#a9b1c2;--blue:#5795ff;--green:#55e5bf;
-  --grid:#30445b;--danger:#ff6b6b;
+  --text:#f5f7fb;--muted:#a9b1c2;--blue:#3d7cff;--green:#66ff99;
+  --grid:#555b69;--danger:#ff6b6b;
 }
 *{box-sizing:border-box}
 body{margin:0;background:#080a0f;color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
-body{background:#09111d;font-variant-numeric:tabular-nums}
-.app{max-width:1520px;margin:auto;padding:max(16px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
-header,.statusbar,.footer,.legend,.actions,h1{display:flex;align-items:center;gap:10px}
-header,.statusbar,.footer{justify-content:space-between}
-h1{font-size:clamp(19px,4vw,26px);letter-spacing:-.04em;margin:0}
-h1 svg{width:34px;background:#55e5bf;border-radius:11px;padding:6px}
-.clock{text-align:right;font-size:15px;font-weight:650}
-#clock-date,.sub,.meta,.footer,.statusbar,.cap{font-size:13px;color:#acbfd5;font-weight:400}
-.statusbar{margin:14px 0;flex-wrap:wrap}
-button{cursor:pointer;touch-action:manipulation}
-.btn,.rangebar button,.x{min-height:44px;min-width:44px}
-.btn,.rangebar button{font:600 14px system-ui;color:#e3efff;border:1px solid #2b4058;border-radius:12px;background:#17283c;padding:8px 15px}
-.btn:hover,.rangebar button:hover{border-color:#55e5bf}
-.topcards,.grid,.summary,.rangebar{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
-.topcards{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:14px}
-.stat,.panel{min-width:0;background:#111e30;border:1px solid #24354b;border-radius:18px;padding:18px}
-.stat:first-child{background:linear-gradient(115deg,#113e40,#112a35);border-color:#23605e}
-.stat:first-child .val{color:#65f0ca}
-.lab,.legend{color:#c3d2e6;font-size:14px}
-.val,.big{font-size:clamp(22px,2.2vw,34px);font-weight:700;letter-spacing:-.04em;margin:6px 0;overflow-wrap:anywhere}
-.big{color:#83baff}
-.panel{display:flex;flex-direction:column}
-.panel h2{font-size:18px;letter-spacing:-.025em;margin:0 0 8px;order:-2}
-.meta{order:-1;margin-bottom:10px}
-.legend{gap:16px;font-size:13px}
-.sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
-.summary{margin-bottom:14px}
-.chart{height:260px;min-width:0;width:100%}
-#chart-weekly{flex:1;min-height:240px}
-.footer{flex-wrap:wrap;line-height:1.5}
-.rangebar{width:100%;grid-template-columns:repeat(8,1fr);gap:5px}
-.rangebar button{padding:0}
-.rangebar button.active,#save-rate{background:#55e5bf;color:#06251f;border-color:transparent}
+.app{padding:6px;max-width:1800px;margin:auto}
+.topcards{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:6px}
+.stat{background:linear-gradient(180deg,#292d3a,#242834);border:1px solid var(--border);border-radius:7px;padding:7px 10px;min-height:62px}
+.stat .lab{font-size:10px;color:#d8dfef;text-transform:uppercase;letter-spacing:.04em}
+.stat .val{font-size:26px;font-weight:800;margin-top:4px;line-height:1}
+.stat .sub{font-size:10px;color:var(--muted);margin-top:7px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.panel{position:relative;background:linear-gradient(180deg,#242833,#20242f);border:1px solid var(--border);border-radius:7px;padding:7px 9px;min-height:330px}
+.panel h2{font-size:10px;margin:0 0 8px;text-transform:uppercase;letter-spacing:.04em}
+.meta{position:absolute;top:7px;right:9px;font-size:9px;color:var(--muted)}
+.chart{height:270px}
+.legend{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:10px;color:#e8edf7;margin:0 0 5px}
+.sw{width:9px;height:9px;border-radius:2px;display:inline-block;margin-right:5px}
+.summary{display:flex;justify-content:space-around;gap:24px;text-align:center;margin:2px 0 5px}
+.summary .big{font-size:27px;font-weight:800;color:#67a0ff}.summary .cap{font-size:9px;color:var(--muted);text-transform:uppercase}
+.footer{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:9px;margin-top:5px}
+.rangebar{display:flex;gap:5px;justify-content:center;flex-wrap:wrap}
+.rangebar button{font:inherit;font-size:9px;color:#dbe5f5;background:#141924;border:1px solid #343c4d;border-radius:999px;padding:2px 7px;cursor:pointer}
+.rangebar button.active{background:var(--blue);color:white;border-color:var(--blue)}
+.statusbar{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:9px;padding:7px 4px 2px}
+.actions{display:flex;gap:5px}
+.btn{background:#151a24;color:white;border:1px solid #353d4c;border-radius:8px;padding:7px 10px;cursor:pointer;font:inherit}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;padding:14px;z-index:50}.modal.show{display:flex}
 .modalbox{width:min(620px,100%);max-height:88vh;overflow:auto;background:#1b202b;border:1px solid #394152;border-radius:14px;padding:16px}
 .modalhead{display:flex;justify-content:space-between;align-items:center}.modalhead h3{margin:0}.x{font-size:23px;background:transparent;border:0;color:var(--muted);cursor:pointer}
 .form{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin:14px 0}.form input{background:#10151f;border:1px solid #353d4d;color:white;border-radius:8px;padding:9px}
 .tarow{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;padding:9px 0;border-bottom:1px solid #343a49;align-items:center}
 .help{font-size:11px;color:var(--muted);line-height:1.45}.bad{color:var(--danger)}
-.form input{width:100%;min-width:0;font-size:16px}
-.help{font-size:14px}
-.modalbox{max-height:85dvh}
-body:has(.modal.show){overflow:hidden}
-@media(max-width:980px){
- .grid{grid-template-columns:minmax(0,1fr)}
- .topcards{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(max-width:600px){
- .app{padding-inline:12px}
- .topcards,.grid{gap:10px}
- .stat,.panel{padding:13px;border-radius:15px}
- .statusbar{flex-direction:column-reverse;align-items:start}
- .actions,.actions button{width:100%}
- .val,.big{font-size:clamp(18px,5.45vw,26px)}
- .lab{font-size:13px}
- .sub,#clock-date,.statusbar{font-size:12px}
- .rangebar{grid-template-columns:repeat(4,1fr)}
- .form{grid-template-columns:minmax(0,1fr)}
- .chart{height:224px}
- .tarow{font-size:13px}
- .tarow button{padding:6px}
-}
-summary{cursor:pointer;padding:13px 0;color:#65f0ca;font-size:14px}
-table{width:100%;text-align:right;font-size:13px;border-collapse:collapse}
-th,td{padding:9px 0;border-top:1px solid #30445b}
-tr>:first-child{text-align:left}
+@media(max-width:900px){.topcards{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}
+@media(max-width:520px){.app{padding:4px}.topcards{grid-template-columns:1fr 1fr}.stat .val{font-size:22px}.chart{height:250px}.form{grid-template-columns:1fr}.panel{min-height:310px}}
 </style>
 </head>
 <body>
 <div class="app">
 
-  <header>
-    <h1><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#09242c" d="M14 0 3 14h8l-1 10 11-15h-8z"/></svg>Energia Casa</h1>
-    <div class="clock"><div id="clock-time">—</div><div id="clock-date">—</div></div>
-  </header>
-  <div class="statusbar">
-    <span id="status-bar">Avvio…</span>
-    <div class="actions"><button id="btn-refresh" class="btn">↻ Aggiorna</button><button id="btn-tariffe" class="btn">⚙ Tariffe</button></div>
-  </div>
   <div class="topcards">
-    <div class="stat"><div class="lab">Potenza casa</div><div class="val" id="stat-casa-w">—</div><div class="sub">Istantanea</div></div>
-    <div class="stat"><div class="lab">Costo orario</div><div class="val" id="stat-cost-hour">—</div><div class="sub" id="stat-rate">0,31 €/kWh</div></div>
+    <div class="stat"><div class="lab">Casa</div><div class="val" id="stat-casa-w">—</div><div class="sub">Potenza istantanea</div></div>
+    <div class="stat"><div class="lab">Costo ora</div><div class="val" id="stat-cost-hour">—</div><div class="sub" id="stat-rate">0,31 €/kWh</div></div>
+    <div class="stat"><div class="lab">Ora locale</div><div class="val" id="clock-time">--:--:--</div><div class="sub" id="clock-date">—</div></div>
     <div class="stat"><div class="lab">Oggi</div><div class="val" id="stat-today-kwh">—</div><div class="sub" id="stat-today-cost">—</div></div>
     <div class="stat"><div class="lab">Da inizio mese</div><div class="val" id="stat-month-kwh">—</div><div class="sub" id="stat-month-cost">—</div></div>
   </div>
@@ -106,14 +63,11 @@ tr>:first-child{text-align:left}
     <section class="panel">
       <h2>Consumi ultimi 7 giorni</h2>
       <div class="legend">
-        <span><i class="sw" style="background:#55e5bf"></i>Consumo (kWh)</span>
-        <span><i class="sw" style="background:#5795ff"></i>Costo (€)</span>
+        <span><i class="sw" style="background:#66ff99"></i>Casa</span>
+        <span><i class="sw" style="background:#3d7cff"></i>Costo (€)</span>
       </div>
       <div class="meta" id="weekly-total">—</div>
       <div id="chart-weekly" class="chart"></div>
-      <details><summary>Dettaglio giornaliero</summary>
-        <table><thead><tr><th>Giorno</th><th>Consumo</th><th>Costo</th></tr></thead><tbody id="weekly-days"></tbody></table>
-      </details>
     </section>
 
     <section class="panel">
@@ -123,7 +77,7 @@ tr>:first-child{text-align:left}
         <div><div class="big" id="riepilogo-totale-mese">—</div><div class="cap">Da inizio mese</div></div>
       </div>
       <div class="legend">
-        <span><i class="sw" style="background:#5795ff"></i>Oggi</span>
+        <span><i class="sw" style="background:#3d7cff"></i>Oggi</span>
         <span><i class="sw" style="background:#66aaff"></i>Da inizio mese</span>
       </div>
       <div id="chart-costi" class="chart"></div>
@@ -132,7 +86,7 @@ tr>:first-child{text-align:left}
 
     <section class="panel">
       <h2>Potenza istantanea</h2>
-      <div class="legend"><span><i class="sw" style="background:#5795ff"></i>Casa</span></div>
+      <div class="legend"><span><i class="sw" style="background:#3d7cff"></i>Casa</span></div>
       <div class="meta" id="power-minmax">—</div>
       <div id="chart-power" class="chart"></div>
       <div class="footer">
@@ -152,23 +106,26 @@ tr>:first-child{text-align:left}
 
     <section class="panel">
       <h2>Consumo per intervallo</h2>
-      <div class="legend"><span><i class="sw" style="background:#55e5bf"></i>Casa</span></div>
+      <div class="legend"><span><i class="sw" style="background:#66ff99"></i>Casa</span></div>
       <div class="meta" id="energy-minmax">—</div>
       <div id="chart-energy" class="chart"></div>
       <div class="footer"><span id="stat-total-points">—</span><span>Campioni ThingSpeak</span></div>
     </section>
   </div>
 
-
+  <div class="statusbar">
+    <span id="status-bar">Avvio…</span>
+    <div class="actions"><button id="btn-refresh" class="btn">↻ Aggiorna</button><button id="btn-tariffe" class="btn">⚙ Tariffe</button></div>
+  </div>
 </div>
 
 <div class="modal" id="tariffe-modal">
   <div class="modalbox">
-    <div class="modalhead"><h3>Tariffe mensili</h3><button class="x" aria-label="Chiudi" id="close-modal">×</button></div>
+    <div class="modalhead"><h3>Tariffe mensili</h3><button class="x" id="close-modal">×</button></div>
     <p class="help">Predefinita: <b>0,31 €/kWh</b>. Puoi sovrascrivere qualsiasi mese. Le modifiche fatte qui restano nel browser di questo dispositivo.</p>
     <div class="form">
-      <input aria-label="Mese" id="tar-month" type="month">
-      <input aria-label="Tariffa in euro per kWh" id="tar-rate" type="number" min="0" step="0.0001" placeholder="0,3100">
+      <input id="tar-month" type="month">
+      <input id="tar-rate" type="number" min="0" step="0.0001" placeholder="0,3100">
       <button id="save-rate" class="btn">Salva</button>
     </div>
     <div id="tariff-list"></div>
@@ -275,10 +232,10 @@ function chartLayout(ytitle,extra={}){
     ? "%H:%M"
     : "%d/%m";
   return Object.assign({
-    margin:mobile?{l:54,r:16,t:14,b:30}:{l:55,r:12,t:14,b:34},
+    margin:mobile?{l:42,r:8,t:14,b:30}:{l:55,r:12,t:14,b:34},
     paper_bgcolor:"rgba(0,0,0,0)",
     plot_bgcolor:"rgba(0,0,0,0)",
-    font:{color:"#fff",size:mobile?11:12},
+    font:{color:"#fff",size:mobile?9:11},
     showlegend:false,
     hovermode:"closest",
     hoverlabel:{
@@ -287,9 +244,8 @@ function chartLayout(ytitle,extra={}){
       font:{color:"#ffffff"}
     },
     xaxis:{
-      nticks:mobile?4:7,
       showgrid:true,
-      gridcolor:"#30445b",
+      gridcolor:"#555b69",
       tickfont:{color:"#fff"},
       linecolor:"#fff",
       tickformat:tickFormat,
@@ -300,7 +256,7 @@ function chartLayout(ytitle,extra={}){
     },
     yaxis:{
       showgrid:true,
-      gridcolor:"#30445b",
+      gridcolor:"#555b69",
       tickfont:{color:"#fff"},
       linecolor:"#fff",
       zeroline:false,
@@ -314,8 +270,8 @@ function minmax(pts){
   const ys=pts.map(p=>p.y),min=Math.min(...ys),max=Math.max(...ys);
   const pmin=pts.find(p=>p.y===min),pmax=pts.find(p=>p.y===max);
   return {min,max,traces:[
-    {x:[pmin.x],y:[pmin.y],mode:"markers+text",marker:{size:7,color:"#5795ff"},text:[min.toFixed(0)],textposition:"bottom center",showlegend:false,hoverinfo:"skip"},
-    {x:[pmax.x],y:[pmax.y],mode:"markers+text",marker:{size:7,color:"#5795ff"},text:[max.toFixed(0)],textposition:"top center",showlegend:false,hoverinfo:"skip"}
+    {x:[pmin.x],y:[pmin.y],mode:"markers+text",marker:{size:7,color:"#3d7cff"},text:[min.toFixed(0)],textposition:"bottom center",showlegend:false,hoverinfo:"skip"},
+    {x:[pmax.x],y:[pmax.y],mode:"markers+text",marker:{size:7,color:"#3d7cff"},text:[max.toFixed(0)],textposition:"top center",showlegend:false,hoverinfo:"skip"}
   ]};
 }
 
@@ -329,7 +285,7 @@ function renderPower(feeds){
     mode:"lines",
     name:"Casa",
     showlegend:false,
-    line:{width:2,color:"#5795ff"},
+    line:{width:2,color:"#3d7cff"},
     hovertemplate:"%{x|%d/%m/%Y %H:%M}<br>%{y:.1f} W<extra></extra>"
   };
 
@@ -339,7 +295,7 @@ function renderPower(feeds){
     chartLayout("W",{
       yaxis:{
         showgrid:true,
-        gridcolor:"#30445b",
+        gridcolor:"#555b69",
         tickfont:{color:"#fff"},
         linecolor:"#fff",
         range:[0,ymax],
@@ -363,17 +319,17 @@ function renderEnergy(feeds){
     mode:"lines",
     name:"Casa",
     showlegend:false,
-    line:{width:2,color:"#55e5bf"},
+    line:{width:2,color:"#66ff99"},
     hovertemplate:"%{x|%d/%m/%Y %H:%M}<br>%{y:.1f} Wh<extra></extra>"
   };
 
   Plotly.newPlot(
     "chart-energy",
-    [trace,...(mm?mm.traces.map(t=>({...t,showlegend:false,marker:{...t.marker,color:"#5795ff"}})):[])],
+    [trace,...(mm?mm.traces.map(t=>({...t,showlegend:false,marker:{...t.marker,color:"#3d7cff"}})):[])],
     chartLayout("Wh",{
       yaxis:{
         showgrid:true,
-        gridcolor:"#30445b",
+        gridcolor:"#555b69",
         tickfont:{color:"#fff"},
         linecolor:"#fff",
         range:[0,ymax],
@@ -387,8 +343,6 @@ function renderEnergy(feeds){
   $("#energy-minmax").textContent=mm?`Casa: ${mm.min.toFixed(1)}-${mm.max.toFixed(1)} Wh`:"—";
 }
 
-let weeklyData;
-new ResizeObserver(()=>{if(weeklyData)renderWeekly(weeklyData)}).observe($("#chart-weekly"));
 function renderWeekly(all){
   const now=new Date();
   const start=new Date(now);
@@ -422,10 +376,8 @@ function renderWeekly(all){
     rows.push({date:d,label:fmtDay(d),kwh,cost});
   }
 
-  const chart=$("#chart-weekly");
-  const W=chart.clientWidth,H=chart.clientHeight;
-  const compact=W<1250;
-  const p=compact?{l:36,r:36,t:22,b:32}:{l:54,r:48,t:24,b:34};
+  const W=820,H=265;
+  const p={l:54,r:48,t:24,b:34};
   const iw=W-p.l-p.r,ih=H-p.t-p.b;
   const maxKwh=Math.max(0.5,...rows.map(r=>r.kwh))*1.18;
   const maxCost=Math.max(0.10,...rows.map(r=>r.cost))*1.18;
@@ -437,9 +389,9 @@ function renderWeekly(all){
     const y=p.t+ih*i/4;
     const kv=maxKwh*(1-i/4);
     const cv=maxCost*(1-i/4);
-    svg+=`<line x1="${p.l}" y1="${y}" x2="${W-p.r}" y2="${y}" stroke="#30445b" stroke-width="1"/>`;
-    svg+=`<text x="${p.l-7}" y="${y+4}" text-anchor="end" fill="#ffffff" font-size="11">${kv.toFixed(1)}</text>`;
-    svg+=`<text x="${W-p.r+7}" y="${y+4}" text-anchor="start" fill="#ffffff" font-size="11">${cv.toFixed(2)}</text>`;
+    svg+=`<line x1="${p.l}" y1="${y}" x2="${W-p.r}" y2="${y}" stroke="#555b69" stroke-width="1"/>`;
+    svg+=`<text x="${p.l-7}" y="${y+4}" text-anchor="end" fill="#ffffff" font-size="10">${kv.toFixed(1)}</text>`;
+    svg+=`<text x="${W-p.r+7}" y="${y+4}" text-anchor="start" fill="#ffffff" font-size="10">${cv.toFixed(2)}</text>`;
   }
 
   rows.forEach((r,i)=>{
@@ -451,28 +403,27 @@ function renderWeekly(all){
     const yk=p.t+ih-hk;
     const yc=p.t+ih-hc;
 
-    svg+=`<rect x="${xk}" y="${yk}" width="${bw}" height="${hk}" rx="2" fill="#55e5bf"/>`;
-    svg+=`<rect x="${xc}" y="${yc}" width="${bw}" height="${hc}" rx="2" fill="#5795ff"/>`;
+    svg+=`<rect x="${xk}" y="${yk}" width="${bw}" height="${hk}" rx="2" fill="#66ff99"/>`;
+    svg+=`<rect x="${xc}" y="${yc}" width="${bw}" height="${hc}" rx="2" fill="#3d7cff"/>`;
 
-    if(!compact && r.kwh>0){
-      svg+=`<text x="${xk+bw/2}" y="${Math.max(12,yk-5)}" text-anchor="middle" fill="#ffffff" font-size="11">${r.kwh.toFixed(1)} kWh</text>`;
+    if(r.kwh>0){
+      svg+=`<text x="${xk+bw/2}" y="${Math.max(12,yk-5)}" text-anchor="middle" fill="#ffffff" font-size="9">${r.kwh.toFixed(1)} kWh</text>`;
     }
-    if(!compact && r.cost>0){
-      svg+=`<text x="${xc+bw/2}" y="${Math.max(12,yc-5)}" text-anchor="middle" fill="#ffffff" font-size="11">${r.cost.toFixed(2)} €</text>`;
+    if(r.cost>0){
+      svg+=`<text x="${xc+bw/2}" y="${Math.max(12,yc-5)}" text-anchor="middle" fill="#ffffff" font-size="9">${r.cost.toFixed(2)} €</text>`;
     }
 
-    svg+=`<text x="${cx}" y="${H-8}" text-anchor="middle" fill="#ffffff" font-size="11">${W<540?r.label.slice(0,3):r.label}</text>`;
+    svg+=`<text x="${cx}" y="${H-8}" text-anchor="middle" fill="#ffffff" font-size="9">${r.label}</text>`;
   });
 
-  if(!compact) svg+=`<text x="14" y="${H/2}" transform="rotate(-90 14 ${H/2})" text-anchor="middle" fill="#ffffff" font-size="11">kWh</text>`;
-  if(!compact) svg+=`<text x="${W-12}" y="${H/2}" transform="rotate(90 ${W-12} ${H/2})" text-anchor="middle" fill="#ffffff" font-size="11">€</text>`;
+  svg+=`<text x="14" y="${H/2}" transform="rotate(-90 14 ${H/2})" text-anchor="middle" fill="#ffffff" font-size="10">kWh</text>`;
+  svg+=`<text x="${W-12}" y="${H/2}" transform="rotate(90 ${W-12} ${H/2})" text-anchor="middle" fill="#ffffff" font-size="10">€</text>`;
 
   $("#chart-weekly").innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%" height="100%" preserveAspectRatio="none">${svg}</svg>`;
 
   const totKwh=rows.reduce((s,r)=>s+r.kwh,0);
   const totCosto=rows.reduce((s,r)=>s+r.cost,0);
-  $("#weekly-days").innerHTML=rows.map(r=>`<tr><td>${r.label}</td><td>${r.kwh.toFixed(2)} kWh</td><td>${money(r.cost)}</td></tr>`).join("");
-  $("#weekly-total").textContent=`Totale ${totKwh.toFixed(1)} kWh | ${totCosto.toFixed(2)} €`;
+  $("#weekly-total").textContent=`tot: ${totKwh.toFixed(1)} kWh | ${totCosto.toFixed(2)} €`;
 }
 
 function renderCosts(all){
@@ -498,7 +449,7 @@ function renderCosts(all){
       type:"bar",
       name:"Oggi",
       showlegend:false,
-      marker:{color:"#5795ff"},
+      marker:{color:"#3d7cff"},
       text:[money(tc)],
       textposition:"outside",
       cliponaxis:false
@@ -520,7 +471,7 @@ function renderCosts(all){
     margin:{l:45,r:12,t:24,b:34},
     yaxis:{
       showgrid:true,
-      gridcolor:"#30445b",
+      gridcolor:"#555b69",
       tickfont:{color:"#fff"},
       linecolor:"#fff",
       rangemode:"tozero",
@@ -554,7 +505,6 @@ async function renderAll(){
     const filtered=filterRange(all,RANGE_HOURS[currentRange]||24);
     renderPower(filtered);
     renderEnergy(filtered);
-    weeklyData=all;
     renderWeekly(all);
     renderCosts(all);
     $("#stat-total-points").textContent=(filtered.length||0)+" punti";
